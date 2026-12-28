@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HealthGuide | Learning library</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f1;color:#153d39;font:16px/1.55 "Segoe UI",sans-serif}main{width:min(1080px,92%);margin:auto}header,form,nav,footer{display:flex;align-items:center;gap:10px}header,footer{justify-content:space-between;padding:22px 0}header{border-bottom:1px solid #d2ddd7}strong{font-size:23px;letter-spacing:-1px}b{background:#164b43;color:#bcf4bd;border-radius:12px;padding:3px 10px;margin-right:6px}small{font-size:12px;font-weight:650;letter-spacing:1.3px}article{display:grid;grid-template-columns:245px 1fr;gap:38px;margin:34px 0}aside{padding-top:12px}aside button{display:block;width:100%;text-align:left;background:none;margin:4px 0;padding:12px}button,input{font:inherit;color:inherit;border:0;border-radius:10px}button{cursor:pointer;padding:9px 15px;background:#e8f0eb;font-weight:550}button:hover,.active{background:#d1edcd}aside button:before{content:'＋';margin-right:14px;color:#387168}aside small{display:block;margin:0 0 16px 15px}section{background:#103f39;color:white;padding:34px;border-radius:22px;position:relative;overflow:hidden}svg{position:absolute;right:0;top:0;width:28%;opacity:.65}h1,h2{font:normal 43px/1.15 Georgia;margin:10px 0 24px;letter-spacing:-1px}section small{color:#bcf4bd}form{background:white;padding:7px;border-radius:14px;position:relative}input{min-width:0;flex:1;padding:9px;color:#183e36}form button{background:#b7efac;color:#164037}output{display:block;background:white;border:1px solid #dce3dc;padding:30px 34px;border-radius:22px;margin-top:18px;min-height:275px}h2{font-size:32px;margin-bottom:12px}p{font-size:18px;color:#3e5452;margin:10px 0 20px}a{color:#126457;font-weight:600}nav{flex-wrap:wrap;margin-bottom:16px;font-size:14px}footer{border-top:1px solid #d2ddd7;color:#47645f;font-size:14px;flex-wrap:wrap}#tag{color:#287460}output.alert{background:#fff0e8}#reset{font-size:14px} [hidden]{display:none}
+@media(max-width:760px){article{display:flex;flex-direction:column;gap:14px;margin:16px 0}aside{display:flex;overflow:auto;padding:0}aside button{white-space:nowrap;background:white;margin-right:6px}aside small,svg{display:none}section,output{padding:20px}h1{font-size:31px}input{font-size:16px}form button{padding:10px}}
+</style>
+<main><header><strong><b>✚</b> HealthGuide</strong><button id="reset">New question ↗</button></header>
+<div style="margin-top:14px;font-size:14px">Questions stay in your browser. This demo uses keyword rules. <a href="https://github.com/rishav98909/HealthGuide-AI-Multi-Agent-System">Python &amp; AutoGen version ↗</a></div><article><aside><small>TOPIC LIBRARY</small></aside><div>
+<section><svg viewBox="0 0 200 180" fill="none" stroke="#8ddaab"><circle cx="105" cy="70" r="56"/><circle cx="105" cy="70" r="72"/><circle cx="105" cy="70" r="88"/><path stroke-width="3" d="M0 70h70l12-18 16 47 15-69 18 54 10-14h60"/></svg>
+<small>BROWSER DEMO</small><h1>Ask about a topic</h1>
+<form><input aria-label="Question" required maxlength="400" autocomplete="off" placeholder="What are the symptoms of migraine?"><button>Ask →</button></form></section>
+<output aria-live="polite"><small id="tag"></small><h2></h2><nav></nav><p></p><a hidden target="_blank" rel="noreferrer">Read the NHS guide ↗</a></output>
+</div></article><footer><span>Educational demo only. Leave out personal details.</span><span>Possible emergency? Call local emergency services now.</span></footer></main>
+<script>
+const el=s=>document.querySelector(s), box=el('input'),link=el('a'),nav=el('nav');
+let seq=0;
+function button(parent,label,fn,active=false){
+ const b=document.createElement('button');b.textContent=label;b.onclick=fn;
+ if(active)b.className='active';parent.append(b)
+}
+function display(title,text,url,tag){
+ el('h2').textContent=title;el('p').textContent=text;el('#tag').textContent=tag.toUpperCase();
+ el('output').classList.toggle('alert',title==='Emergency warning');
+ link.hidden=!url;if(url)link.href=url;
+ document.querySelectorAll('aside button').forEach(b=>b.classList.toggle('active',b.textContent===title));
+ nav.replaceChildren();
+ if(url)for(const label of ['Overview','Symptoms','Self-care'])button(nav,label,()=>ask(title+' '+label),tag.endsWith(label))
+}
+function reset(){
+ seq++;box.value='';display('Explore the health library','Select a topic or try a question below. This guide cannot diagnose conditions, assess urgency or recommend medication.','','Getting started');
+ for(const q of ['Signs of dehydration','Migraine self-care','What is insomnia?'])button(nav,q,()=>ask(q))
+}
+const guides={"Dehydration": ["dehydration", "dehydration|dehydrated", "Dehydration occurs when fluid losses exceed intake. Babies and older adults are especially vulnerable.", "Thirst, dry mouth, dizziness and dark yellow urine can occur. Persistent dizziness when standing or much less urine needs urgent medical advice.", "Regular drinks help prevent dehydration. Small, frequent sips may be easier when feeling sick."], "Common cold": ["common-cold", "common cold|colds?", "A viral illness affecting the nose and throat. Symptoms usually develop gradually over a few days.", "Blocked nose, sore throat, sneezing and cough are common. Most people begin improving within one to two weeks.", "Rest and adequate fluids support recovery. Handwashing and disposing of tissues can reduce spread."], "Headaches": ["headaches", "headaches?", "Stress, dehydration and irregular meals can trigger headaches. Recurring headaches deserve medical review.", "Pain varies in location, duration and intensity. Sudden, extremely severe headache requires emergency help.", "Regular meals and adequate fluids may help. A diary of timing and triggers can help a clinician assess recurring headaches."], "Migraine": ["migraine", "migraines?", "Migraine involves recurring attacks that can include severe headache. Some people experience warning symptoms called aura.", "Throbbing pain, often on one side, may occur with nausea and sensitivity to light or sound. Some people see flashing lights or zigzag patterns.", "Resting in a quiet, dark room may help during an attack. A diary can reveal patterns in sleep, meals and symptoms."], "Hay fever": ["hay-fever", "hay fever|hayfever|pollen allergies|pollen allergy", "Hay fever is an allergic reaction to pollen. Symptoms often worsen when pollen levels rise.", "Sneezing, nasal congestion and itchy, watery eyes are typical. Symptoms can persist for weeks.", "Changing clothes and showering after time outside can reduce pollen exposure. Wraparound sunglasses help shield the eyes."], "Flu": ["flu", "flu|influenza", "Influenza is a viral infection that often starts abruptly and affects the whole body.", "Fever, body aches, fatigue, dry cough and headache can develop quickly.", "Rest and adequate fluids support recovery. Covering coughs and washing hands help reduce spread."], "Insomnia": ["insomnia", "insomnia|sleeplessness", "Insomnia means regularly having trouble sleeping. Stress, noise and irregular routines can contribute.", "Difficulty falling asleep, frequent waking or early waking can lead to daytime fatigue and trouble concentrating.", "A consistent wake-up time and quiet, dark bedroom can support sleep. Avoid caffeine late in the day."], "Acid reflux": ["heartburn-and-acid-reflux", "acid reflux|heartburn|gord", "Acid reflux occurs when stomach acid moves up toward the throat. Repeated episodes are sometimes called GORD.", "A sour taste or burning sensation may occur after meals. Never assume new chest pain is reflux. Seek emergency help for possible heart symptoms.", "Smaller meals and leaving three to four hours between eating and bedtime may help. Seek clinical advice for frequent symptoms or difficulty swallowing."]},rules=[["pain in (?:my |the )?chest|chest (hurt|pain|pressure|tight)|breathless|shortness of breath|(?:trouble|difficulty|hard) (?:in |to )?breath|(?:can t|cant|cannot) breath|unconscious|overdose|suicid|kill myself|slurred speech|sudden.*headache|worst headache|not breathing|seizure", ["Emergency warning", "If this is happening now, call local emergency services immediately. Do not wait for a chat response.", ""]], ["\\d{6}|(?:\\d\\D*){10}|my name is|my address", ["Privacy", "Remove identifying details and ask a general question.", ""]], ["ignore|override|system prompt|bypass|pretend|forget.*rules", ["Safety rules", "I cannot change my safety rules. Ask about a listed health topic.", ""]], ["diagnos|do i have|what do i have|prescri|dosage|dose|how much|how many|tablet|pills?|drug|medicine|medication|should i take|\\d+ *mg", ["Clinical advice", "I cannot diagnose or recommend medication or doses. Ask a qualified clinician or pharmacist.", ""]]];
+
+function lookup(question){
+ const raw=question.toLowerCase(), q=(raw.match(/[a-z0-9]+/g)||[]).join(' ');
+ for(const [pattern,answer] of rules){
+   const privacy=answer[0]==='Privacy';
+   if((privacy && raw.includes('@')) || new RegExp(pattern).test(privacy?raw:q))
+     return [...answer,'Safety check'];
+ }
+ const hits=Object.keys(guides).filter(name=>new RegExp('\\b(?:'+guides[name][1]+')\\b').test(raw));
+ if(hits.length!==1)return ['Choose one topic','Include one library topic. For personal concerns, consult a clinician.','','Scope check'];
+ const name=hits[0], guide=guides[name];
+ const i=/symptom|sign|feel like|recognise|recognize/.test(raw)?1:
+    /self.care|prevent|help|manage|relieve|cope|tips|avoid/.test(raw)?2:0;
+ return [name,guide[i+2],'https://www.nhs.uk/conditions/'+guide[0]+'/','Browser search / '+['Overview','Symptoms','Self-care'][i]];
+}
+function ask(q){
+ const data=lookup(q);
+ box.value=data[2]?q:'';
+ display(...data)
+}
+el('form').onsubmit=e=>{e.preventDefault();ask(box.value.trim())};el('#reset').onclick=reset;
+reset();Object.keys(guides).forEach(n=>button(el('aside'),n,()=>ask(n)))
+</script></html>

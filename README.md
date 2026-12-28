@@ -1,5 +1,9 @@
 # HealthGuide
 
+**[Open the live browser demo](https://rishav98909.github.io/HealthGuide-AI-Multi-Agent-System/)**
+
+The public demo runs keyword checks and library search directly in your browser. Use fictional examples only. Follow the local setup below to run the Python AutoGen agents and optional Ollama classifier. Rebuild the Pages site with `python build_demo.py` after changing the content or rules.
+
 An educational health library built with Python and Microsoft AutoGen AgentChat for CSE476 Practical 6. Two agents screen English questions and retrieve one of 24 curated passages. No API key required.
 
 ![Migraine symptoms in the desktop app](preview.png)
@@ -55,3 +59,4 @@ With Ollama already running and a local model installed, set HEALTHGUIDE_MODEL t
 ## Limitations and privacy
 
 This coursework demo cannot diagnose, assess urgency or recommend medication. For possible emergencies call local emergency services immediately. Pattern checks miss some risks and can trigger false alarms. Use fictional examples only. The app keeps no conversation database or request logs. Browser and optional model settings may affect retention. Source links open external NHS pages. Summaries are manually written and do not update automatically. Keep the demo on localhost.
+
